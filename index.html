@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD Link 3D — Desenhos e projetos interativos com QR Code</title>
+  <meta name="description" content="Transforme desenhos técnicos em projetos 3D interativos acessados por QR Code no navegador, celular ou tablet. Sem instalar programas." />
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-light: #1E293B;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --cyan: #06B6D4;
+      --slate: #64748B;
+      --bg-light: #F8FAFC;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 86px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 62px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+    }
+
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 0.98rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 68px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.12);
+      color: #0E7490;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--slate);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-media {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+      border: 1px solid var(--border);
+      background: var(--navy);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .bg-light {
+      background: var(--bg-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-title h2 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-title p {
+      color: var(--slate);
+      font-size: 1rem;
+    }
+
+    /* Grids & Cards */
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card.highlight {
+      border-color: var(--blue);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card-label.muted {
+      color: var(--slate);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--slate);
+      font-size: 0.96rem;
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    /* CTA / Form */
+    .cta-section {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .cta-box {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #CBD5E1;
+      margin-bottom: 28px;
+    }
+
+    .lead-form {
+      background: var(--navy-light);
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0B1120;
+      color: #94A3B8;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+      border-top: 1px solid #1E293B;
+    }
+
+    /* Desktop */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 88px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <!-- Salve seu logotipo como logo.png na mesma pasta do index.html -->
+        <img src="logo.png" alt="CAD Link 3D — Desenhos Interativos" />
+      </a>
+      <nav class="nav-links">
+        <a href="#antes-depois">Benefícios</a>
+        <a href="#casos-de-uso">Aplicações</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://app.cadlink3d.com.br/login" class="btn btn-outline">Entrar</a>
+        <a href="https://app.cadlink3d.com.br/cadastro" class="btn btn-primary">Criar conta</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Desenhos e Projetos Interativos</span>
+        <h1>Transforme seus desenhos técnicos em projetos interativos com um QR Code</h1>
+        <p>Dê vida aos seus desenhos e modelos 3D direto no navegador, pelo celular ou tablet. Sem instalar programas, sem procurar arquivos e sem erros de interpretação.</p>
+        <div class="hero-actions">
+          <a href="#teste" class="btn btn-primary btn-lg">Solicitar acesso de teste</a>
+          <a href="#como-funciona" class="btn btn-outline btn-lg">Ver como funciona</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <!-- Salve a imagem de representação como representacao.jpg na mesma pasta do index.html -->
+        <img src="representacao.jpg" alt="Desenho técnico 2D com QR Code conectado a um smartphone exibindo a peça 3D" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Antes e Depois -->
+  <section id="antes-depois" class="bg-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Menos dúvidas na leitura, mais clareza no projeto</h2>
+        <p>Compare o desenho tradicional com a experiência interativa do CAD Link 3D.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-label muted">PDF ou papel tradicional</span>
+          <h3>Desenho estático</h3>
+          <p>Dúvidas de interpretação em cortes e detalhes, necessidade de abrir softwares CAD e tempo perdido procurando o arquivo correto na rede.</p>
+        </div>
+        <div class="card highlight">
+          <span class="card-label">Com CAD Link 3D</span>
+          <h3>Projeto vivo com QR Code</h3>
+          <p>Escaneou o desenho ou clicou no PDF, o modelo 3D abre instantaneamente no celular ou tablet — reduzindo erros de leitura e agilizando a aprovação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos de Uso -->
+  <section id="casos-de-uso">
+    <div class="container">
+      <div class="section-title">
+        <h2>Feito para quem projeta, fabrica e apresenta</h2>
+        <p>Uma experiência simples para a engenharia e imediata para quem visualiza.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-label">Peças individuais</span>
+          <h3>Mais clareza nos detalhes e precisão na peça.</h3>
+          <p>Basta ler o QR Code na folha 2D e girar o modelo 3D no celular ou tablet para conferir geometria, furos, raios e acabamentos sem precisar abrir o CAD.</p>
+        </div>
+        <div class="card">
+          <span class="card-label">Conjuntos e montagens</span>
+          <h3>Montagens claras direto no navegador.</h3>
+          <p>Escaneie o desenho de montagem e abra o conjunto interativo no navegador, podendo girar, ocultar componentes e explodir a vista para entender cada detalhe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Demonstração ao vivo -->
+<section id="demonstracao" class="bg-light">
+  <div class="container">
+    <div class="section-title">
+      <h2>Veja na prática: teste projetos reais</h2>
+      <p>Abra o PDF completo para escanear o QR Code com o celular ou clicar no link do rodapé pelo computador.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card highlight">
+        <span class="card-label">Peça</span>
+        <h3>Cabo do Grampo</h3>
+        <p>Exemplo de peça torneada simples para conferir medidas, roscas e acabamento.</p>
+        <div style="margin-top:16px;">
+          <a href="demo/Cabo-do-Grampo.pdf" target="_blank" class="btn btn-primary" style="width:100%;">Abrir PDF (com QR Code)</a>
+        </div>
+      </div>
+
+      <div class="card highlight">
+        <span class="card-label">Peça</span>
+        <h3>Corpo do Grampo</h3>
+        <p>Peça com geometria mais detalhada, cortes e raios para visualização interativa.</p>
+        <div style="margin-top:16px;">
+          <a href="demo/Corpo-do-Grampo.pdf" target="_blank" class="btn btn-primary" style="width:100%;">Abrir PDF (com QR Code)</a>
+        </div>
+      </div>
+
+      <div class="card highlight">
+        <span class="card-label">Montagem</span>
+        <h3>Grampo (Conjunto)</h3>
+        <p>Abra o conjunto completo para girar, ocultar componentes e explodir a vista.</p>
+        <div style="margin-top:16px;">
+          <a href="demo/Grampo.pdf" target="_blank" class="btn btn-primary" style="width:100%;">Abrir PDF (com QR Code)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Como Funciona -->
+  <section id="como-funciona" class="bg-light">
+    <div class="container">
+      <div class="section-title">
+        <h2>Como funciona</h2>
+        <p>Três passos simples para tornar seus projetos interativos.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-number">1</div>
+          <h3>Exporte do CAD</h3>
+          <p>Com apenas um clique, o projeto é preparado automaticamente para visualização na web.</p>
+        </div>
+        <div class="card">
+          <div class="step-number">2</div>
+          <h3>Gere o QR Code</h3>
+          <p>O modelo é publicado com segurança na nuvem e recebe um link exclusivo.</p>
+        </div>
+        <div class="card">
+          <div class="step-number">3</div>
+          <h3>Compartilhe o desenho</h3>
+          <p>O QR Code já sai posicionado na folha do desenho, pronto para impressão ou PDF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final / Formulário -->
+  <section id="teste" class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Teste o CAD Link 3D nos seus próprios desenhos</h2>
+        <p>Acesso liberado para engenheiros, projetistas e equipes técnicas. Preencha abaixo para falar direto no WhatsApp e agendar sua demonstração.</p>
+
+        <form class="lead-form" id="leadForm">
+          <div class="form-group">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" placeholder="Ex: João Silva" required />
+          </div>
+          <div class="form-group">
+            <label for="empresa">Empresa ou atuação</label>
+            <input type="text" id="empresa" placeholder="Ex: Metalúrgica ABC ou Projetista Freelancer" required />
+          </div>
+          <div class="form-group">
+            <label for="cad">Software CAD utilizado</label>
+            <input type="text" id="cad" placeholder="Ex: SolidWorks 2024" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:6px;">
+            Solicitar acesso via WhatsApp
+          </button>
+          <p class="form-note">Sem compromisso. Atendimento direto para configurar seu teste.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2026 CAD Link 3D (cadlink3d.com.br) — Desenhos e projetos interativos.
+    </div>
+  </footer>
+
+  <script>
+    // Substitua pelo seu número de WhatsApp com DDI + DDD (apenas números)
+    const WHATSAPP_NUMBER = "5519988035594";
+
+    document.getElementById("leadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const empresa = document.getElementById("empresa").value.trim();
+      const cad = document.getElementById("cad").value.trim();
+
+      const msg = `Olá! Gostaria de solicitar um acesso de teste do CAD Link 3D.%0A%0A*Nome:* ${encodeURIComponent(nome)}%0A*Empresa:* ${encodeURIComponent(empresa)}%0A*Software CAD:* ${encodeURIComponent(cad)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+  </script>
+
+</body>
+</html>
