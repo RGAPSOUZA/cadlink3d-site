@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar — CAD Link 3D</title>
+  <style>
+    :root { --navy: #0F172A; --blue: #2563EB; --blue-hover: #1D4ED8; --slate: #64748B; --bg-light: #F8FAFC; --border: #E2E8F0; --white: #FFFFFF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-light); color: var(--navy); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: var(--white); border-bottom: 1px solid var(--border); padding: 16px 20px; text-align: center; }
+    header img { height: 52px; }
+    main { flex: 1; display: grid; place-items: center; padding: 40px 20px; }
+    .box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 36px 28px; width: 100%; max-width: 420px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06); }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    p.sub { color: var(--slate); font-size: 0.94rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.96rem; }
+    input:focus { outline: none; border-color: var(--blue); }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 8px; background: var(--blue); color: var(--white); font-weight: 600; font-size: 0.98rem; cursor: pointer; margin-top: 6px; }
+    .btn:hover { background: var(--blue-hover); }
+    .msg { margin-top: 14px; font-size: 0.9rem; text-align: center; color: #B91C1C; }
+    .footer-link { margin-top: 20px; text-align: center; font-size: 0.9rem; color: var(--slate); }
+    .footer-link a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="logo.png" alt="CAD Link 3D" /></a>
+  </header>
+  <main>
+    <div class="box">
+      <h1>Entrar no painel</h1>
+      <p class="sub">Acesse sua conta para consultar o status da licença e downloads.</p>
+      <form id="formLogin">
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required />
+        </div>
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" required />
+        </div>
+        <button type="submit" class="btn" id="btnEntrar">Entrar</button>
+        <div class="msg" id="msg"></div>
+      </form>
+      <p class="footer-link">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = "https://api.cadlink3d.com.br";
+    document.getElementById("formLogin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnEntrar");
+      const msg = document.getElementById("msg");
+      msg.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Entrando...";
+
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            senha: document.getElementById("senha").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          msg.textContent = data.erro || "Falha ao entrar.";
+          btn.disabled = false;
+          btn.textContent = "Entrar";
+          return;
+        }
+        sessionStorage.setItem("cadlink3d_cliente", JSON.stringify(data.cliente));
+        window.location.href = "painel.html";
+      } catch {
+        msg.textContent = "Erro de conexão com o servidor.";
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+      }
+    });
+  </script>
+</body>
+</html>

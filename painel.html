@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Cliente — CAD Link 3D</title>
+  <style>
+    :root { --navy: #0F172A; --blue: #2563EB; --slate: #64748B; --bg-light: #F8FAFC; --border: #E2E8F0; --white: #FFFFFF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-light); color: var(--navy); min-height: 100vh; }
+    header { background: var(--white); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header img { height: 46px; }
+    .container { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 20px; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .muted { color: var(--slate); font-size: 0.94rem; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-top: 12px; }
+    .badge-ativo { background: #DCFCE7; color: #166534; }
+    .badge-pendente { background: #FEF3C7; color: #92400E; }
+    .key-box { margin-top: 16px; background: var(--navy); color: #E2E8F0; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.92rem; }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="logo.png" alt="CAD Link 3D" /></a>
+    <button class="btn btn-outline" id="btnSair">Sair</button>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h1 id="nomeEmpresa">Carregando...</h1>
+      <p class="muted" id="emailCliente"></p>
+      <span id="statusBadge" class="badge"></span>
+    </div>
+
+    <div class="card" id="areaAtiva" style="display:none;">
+      <h2>Sua chave de licença</h2>
+      <p class="muted" style="margin-top:6px;">Use esta chave ao instalar o suplemento CAD Link 3D no SolidWorks.</p>
+      <div class="key-box">
+        <span id="chaveTexto"></span>
+        <button class="btn btn-primary" id="btnCopiar">Copiar</button>
+      </div>
+      <div style="margin-top:22px;">
+        <a href="#" class="btn btn-primary" onclick="alert('Em breve: link direto do CADLink3D-Setup.exe'); return false;">
+          Baixar instalador (CADLink3D-Setup.exe)
+        </a>
+      </div>
+    </div>
+
+    <div class="card" id="areaPendente" style="display:none;">
+      <h2>Ativação pendente</h2>
+      <p class="muted" style="margin-top:8px;">
+        Sua conta foi criada com sucesso! Assim que o pagamento da implantação/assinatura for confirmado,
+        sua <strong>chave de licença</strong> e o <strong>instalador do SolidWorks</strong> aparecerão aqui automaticamente.
+      </p>
+      <div style="margin-top:20px;">
+        <a id="btnWhats" target="_blank" class="btn btn-primary">Falar no WhatsApp para ativar</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const raw = sessionStorage.getItem("cadlink3d_cliente");
+    if (!raw) {
+      window.location.href = "login.html";
+    } else {
+      const c = JSON.parse(raw);
+      document.getElementById("nomeEmpresa").textContent = c.nome_empresa;
+      document.getElementById("emailCliente").textContent = `${c.email} • Pasta: /${c.slug_pasta}/`;
+
+      const badge = document.getElementById("statusBadge");
+      if (c.status === "ativo") {
+        badge.textContent = "Licença Ativa";
+        badge.className = "badge badge-ativo";
+        document.getElementById("areaAtiva").style.display = "block";
+        document.getElementById("chaveTexto").textContent = c.chave_licenca;
+        document.getElementById("btnCopiar").onclick = () => {
+          navigator.clipboard.writeText(c.chave_licenca);
+          document.getElementById("btnCopiar").textContent = "Copiado!";
+        };
+      } else {
+        badge.textContent = "Aguardando pagamento";
+        badge.className = "badge badge-pendente";
+        document.getElementById("areaPendente").style.display = "block";
+        const msg = encodeURIComponent(`Olá! Acabei de criar minha conta no CAD Link 3D para a empresa ${c.nome_empresa} (${c.email}) e gostaria de ativar minha licença.`);
+        document.getElementById("btnWhats").href = `https://wa.me/5519988035594?text=${msg}`;
+      }
+    }
+
+    document.getElementById("btnSair").onclick = () => {
+      sessionStorage.removeItem("cadlink3d_cliente");
+      window.location.href = "login.html";
+    };
+  </script>
+</body>
+</html>
