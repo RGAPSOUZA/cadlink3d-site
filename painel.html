@@ -14,13 +14,26 @@
     .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 20px; }
     h1 { font-size: 1.5rem; margin-bottom: 4px; }
     .muted { color: var(--slate); font-size: 0.94rem; }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-top: 12px; }
+    .status-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
     .badge-ativo { background: #DCFCE7; color: #166534; }
+    .badge-trial { background: #DBEAFE; color: #1E40AF; }
     .badge-pendente { background: #FEF3C7; color: #92400E; }
+    .status-extra { color: var(--slate); font-size: 0.88rem; font-weight: 500; }
     .key-box { margin-top: 16px; background: var(--navy); color: #E2E8F0; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.92rem; }
+    .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.92rem; text-align: center; }
     .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { opacity: 0.94; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--navy); }
+    .btn-outline:hover { background: var(--bg-light); border-color: #CBD5E1; }
+
+    /* Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal-card { max-width: 520px; width: 100%; position: relative; margin: 0; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--slate); line-height: 1; }
+    .modal-steps { background: var(--bg-light); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 0.92rem; line-height: 1.6; }
+    .modal-steps ol { margin: 8px 0 0 18px; }
   </style>
 </head>
 <body>
@@ -33,7 +46,10 @@
     <div class="card">
       <h1 id="nomeEmpresa">Carregando...</h1>
       <p class="muted" id="emailCliente"></p>
-      <span id="statusBadge" class="badge"></span>
+      <div class="status-row">
+        <span id="statusBadge" class="badge"></span>
+        <span id="statusExtra" class="status-extra"></span>
+      </div>
     </div>
 
     <div class="card" id="areaAtiva" style="display:none;">
@@ -43,27 +59,79 @@
         <span id="chaveTexto"></span>
         <button class="btn btn-primary" id="btnCopiar">Copiar</button>
       </div>
-      <div style="margin-top:22px;">
+      <div class="actions">
         <a href="https://3d.cadlink3d.com.br/downloads/CADLink3D-Setup.exe"
-   download="CADLink3D-Setup.exe"
-   class="btn btn-primary">
-  Baixar instalador (CADLink3D-Setup.exe)
-</a>
+           download="CADLink3D-Setup.exe"
+           class="btn btn-primary">
+          Baixar instalador (CADLink3D-Setup.exe)
+        </a>
+        <a href="https://3d.cadlink3d.com.br/downloads/templates.zip"
+           download="templates.zip"
+           class="btn btn-outline">
+          Baixar templates grátis (A4–A0)
+        </a>
+        <button type="button" class="btn btn-outline" onclick="abrirModalTemplates()">
+          Quero utilizar meus templates atuais
+        </button>
+      </div>
     </div>
 
     <div class="card" id="areaPendente" style="display:none;">
-      <h2>Ativação pendente</h2>
-      <p class="muted" style="margin-top:8px;">
+      <h2 id="tituloPendente">Ativação pendente</h2>
+      <p class="muted" id="textoPendente" style="margin-top:8px; line-height:1.5;">
         Sua conta foi criada com sucesso! Assim que o pagamento da implantação/assinatura for confirmado,
         sua <strong>chave de licença</strong> e o <strong>instalador do SolidWorks</strong> aparecerão aqui automaticamente.
       </p>
-      <div style="margin-top:20px;">
+      <div class="actions">
         <a id="btnWhats" target="_blank" class="btn btn-primary">Falar no WhatsApp para ativar</a>
+        <a href="mailto:suporte@cadlink3d.com.br?subject=Ativa%C3%A7%C3%A3o%20CAD%20Link%203D" class="btn btn-outline">Enviar e-mail</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: instruções para templates próprios -->
+  <div id="modalTemplates" class="modal-backdrop" onclick="if (event.target === this) fecharModalTemplates();">
+    <div class="card modal-card">
+      <button type="button" class="modal-close" onclick="fecharModalTemplates()" aria-label="Fechar">×</button>
+      <h2>Usar meus templates atuais</h2>
+      <p class="muted" style="margin-top:8px; line-height:1.5;">
+        Preparamos os seus próprios modelos de desenho do SolidWorks para receber o QR Code e o link 3D na posição exata do seu carimbo.
+      </p>
+
+      <div class="modal-steps">
+        <strong>Como funciona:</strong>
+        <ol>
+          <li>Compacte (<code>.zip</code>) os seus arquivos <strong><code>.drwdot</code></strong> (e <code>.slddrt</code>, se usar separado).</li>
+          <li>Envie o arquivo zipado para <strong><a href="mailto:suporte@cadlink3d.com.br">suporte@cadlink3d.com.br</a></strong> com o nome da sua empresa no assunto.</li>
+          <li>Em até <strong>3 dias úteis</strong> você receberá os seus templates de volta no seu e-mail, prontos para utilizar.</li>
+        </ol>
+      </div>
+
+      <p style="font-size:0.92rem;">
+        <strong>Investimento único:</strong> R$ 50,00 por folha ou <strong>R$ 169,00</strong> no pacote completo (A4 ao A0).
+      </p>
+
+      <div class="actions">
+        <a id="btnEmailTemplates"
+           href="mailto:suporte@cadlink3d.com.br?subject=Personaliza%C3%A7%C3%A3o%20de%20Templates%20-%20CAD%20Link%203D"
+           class="btn btn-primary">
+          Enviar e-mail agora
+        </a>
+        <button type="button" class="btn btn-outline" onclick="fecharModalTemplates()">
+          Fechar
+        </button>
       </div>
     </div>
   </div>
 
   <script>
+    function abrirModalTemplates() {
+      document.getElementById("modalTemplates").style.display = "flex";
+    }
+    function fecharModalTemplates() {
+      document.getElementById("modalTemplates").style.display = "none";
+    }
+
     const raw = sessionStorage.getItem("cadlink3d_cliente");
     if (!raw) {
       window.location.href = "login.html";
@@ -71,20 +139,51 @@
       const c = JSON.parse(raw);
       document.getElementById("nomeEmpresa").textContent = c.nome_empresa;
       document.getElementById("emailCliente").textContent = `${c.email} • Pasta: /${c.slug_pasta}/`;
+      document.getElementById("btnEmailTemplates").href =
+        `mailto:suporte@cadlink3d.com.br?subject=${encodeURIComponent("Personalização de Templates - " + c.nome_empresa)}`;
 
       const badge = document.getElementById("statusBadge");
+      const extra = document.getElementById("statusExtra");
+
       if (c.status === "ativo") {
         badge.textContent = "Licença Ativa";
         badge.className = "badge badge-ativo";
+        extra.textContent = c.dias_restantes != null
+          ? `${c.dias_restantes} dias para renovação do pagamento`
+          : "";
         document.getElementById("areaAtiva").style.display = "block";
         document.getElementById("chaveTexto").textContent = c.chave_licenca;
         document.getElementById("btnCopiar").onclick = () => {
           navigator.clipboard.writeText(c.chave_licenca);
           document.getElementById("btnCopiar").textContent = "Copiado!";
         };
+      } else if (c.status === "trial") {
+        const restantes = Math.max(0, 3 - (c.usos_realizados || 0));
+        if (restantes > 0) {
+          badge.textContent = "Trial";
+          badge.className = "badge badge-trial";
+          extra.textContent = restantes === 1 ? "Resta 1 teste gratuito" : `Restam ${restantes} testes gratuitos`;
+          document.getElementById("areaAtiva").style.display = "block";
+          document.getElementById("chaveTexto").textContent = c.chave_licenca;
+          document.getElementById("btnCopiar").onclick = () => {
+            navigator.clipboard.writeText(c.chave_licenca);
+            document.getElementById("btnCopiar").textContent = "Copiado!";
+          };
+        } else {
+          badge.textContent = "Trial finalizado";
+          badge.className = "badge badge-pendente";
+          extra.textContent = "0 testes restantes";
+          document.getElementById("tituloPendente").textContent = "Seus 3 testes gratuitos acabaram";
+          document.getElementById("textoPendente").innerHTML =
+            "Você utilizou os <strong>3 testes gratuitos</strong>. Para continuar gerando QR Codes e links 3D no SolidWorks, realize o pagamento ou entre em contato pelo WhatsApp ou e-mail.";
+          document.getElementById("areaPendente").style.display = "block";
+          const msg = encodeURIComponent(`Olá! Utilizei meus 3 testes gratuitos no CAD Link 3D para a empresa ${c.nome_empresa} (${c.email}) e gostaria de ativar minha licença.`);
+          document.getElementById("btnWhats").href = `https://wa.me/5519988035594?text=${msg}`;
+        }
       } else {
         badge.textContent = "Aguardando pagamento";
         badge.className = "badge badge-pendente";
+        extra.textContent = "";
         document.getElementById("areaPendente").style.display = "block";
         const msg = encodeURIComponent(`Olá! Acabei de criar minha conta no CAD Link 3D para a empresa ${c.nome_empresa} (${c.email}) e gostaria de ativar minha licença.`);
         document.getElementById("btnWhats").href = `https://wa.me/5519988035594?text=${msg}`;
