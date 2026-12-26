@@ -21,8 +21,47 @@
     .badge-pendente { background: #FEF3C7; color: #92400E; }
     .status-extra { color: var(--slate); font-size: 0.88rem; font-weight: 500; }
     .key-box { margin-top: 16px; background: var(--navy); color: #E2E8F0; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+    /* Checkboxes obrigatórios para liberar downloads */
+    .checks-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .checks-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      margin-bottom: 2px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-weight: 500;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
     .actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.92rem; text-align: center; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.92rem; text-align: center; transition: opacity 0.2s; }
     .btn-primary { background: var(--blue); color: var(--white); }
     .btn-primary:hover { opacity: 0.94; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--navy); }
@@ -59,13 +98,33 @@
         <span id="chaveTexto"></span>
         <button class="btn btn-primary" id="btnCopiar">Copiar</button>
       </div>
+
+      <!-- 3 checkboxes obrigatórios para liberar os downloads -->
+      <div class="checks-box">
+        <span class="checks-title">Confirme os requisitos para liberar o download</span>
+        <label class="check-item">
+          <input type="checkbox" class="chk-req" />
+          <span>Meu computador possui <strong>conexão com a internet</strong>.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="chk-req" />
+          <span>Utilizo <strong>SolidWorks 2026 ou superior</strong>.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="chk-req" />
+          <span>Estou ciente de que preciso <strong>atualizar os templates</strong> para definir a posição do QR Code.</span>
+        </label>
+      </div>
+
       <div class="actions">
-        <a href="https://3d.cadlink3d.com.br/downloads/CADLink3D-Setup.exe"
+        <a id="btnInstalador"
+           href="https://3d.cadlink3d.com.br/downloads/CADLink3D-Setup.exe"
            download="CADLink3D-Setup.exe"
            class="btn btn-primary">
           Baixar instalador (CADLink3D-Setup.exe)
         </a>
-        <a href="https://3d.cadlink3d.com.br/downloads/templates.zip"
+        <a id="btnTemplates"
+           href="https://3d.cadlink3d.com.br/downloads/templates.zip"
            download="templates.zip"
            class="btn btn-outline">
           Baixar templates grátis (A4–A0)
@@ -132,7 +191,24 @@
       document.getElementById("modalTemplates").style.display = "none";
     }
 
-    const raw = sessionStorage.getItem("cadlink3d_cliente");
+    // Trava / destrava os botões de download conforme os 3 checks
+    const checks = document.querySelectorAll(".chk-req");
+    const btnInst = document.getElementById("btnInstalador");
+    const btnTemp = document.getElementById("btnTemplates");
+
+    function atualizarDownloads() {
+      const todosMarcados = Array.from(checks).every(chk => chk.checked);
+      [btnInst, btnTemp].forEach(btn => {
+        if (!btn) return;
+        btn.style.pointerEvents = todosMarcados ? "auto" : "none";
+        btn.style.opacity = todosMarcados ? "1" : "0.45";
+      });
+    }
+
+    checks.forEach(chk => chk.addEventListener("change", atualizarDownloads));
+    atualizarDownloads();
+
+    const raw = localStorage.getItem("cadlink3d_cliente");
     if (!raw) {
       window.location.href = "login.html";
     } else {
@@ -163,6 +239,11 @@
           badge.textContent = "Trial";
           badge.className = "badge badge-trial";
           extra.textContent = restantes === 1 ? "Resta 1 teste gratuito" : `Restam ${restantes} testes gratuitos`;
+          // No Trial, libera apenas a folha A3 de teste
+          btnTemp.href = "https://3d.cadlink3d.com.br/downloads/template-A3-trial.zip";
+          btnTemp.download = "template-A3-trial.zip";
+          btnTemp.textContent = "Baixar template de teste (A3)";
+
           document.getElementById("areaAtiva").style.display = "block";
           document.getElementById("chaveTexto").textContent = c.chave_licenca;
           document.getElementById("btnCopiar").onclick = () => {
@@ -191,7 +272,7 @@
     }
 
     document.getElementById("btnSair").onclick = () => {
-      sessionStorage.removeItem("cadlink3d_cliente");
+      localStorage.removeItem("cadlink3d_cliente");
       window.location.href = "login.html";
     };
   </script>

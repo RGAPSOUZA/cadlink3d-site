@@ -43,6 +43,9 @@
           <input type="password" id="senha" required />
         </div>
         <button type="submit" class="btn" id="btnEntrar">Entrar</button>
+<p class="footer-link" style="margin-top:14px;">
+  <a href="esqueci-senha.html">Esqueci minha senha</a>
+</p>
         <div class="msg" id="msg"></div>
       </form>
       <p class="footer-link">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
@@ -75,7 +78,7 @@
           btn.textContent = "Entrar";
           return;
         }
-        sessionStorage.setItem("cadlink3d_cliente", JSON.stringify(data.cliente));
+        localStorage.setItem("cadlink3d_cliente", JSON.stringify(data.cliente));
         window.location.href = "painel.html";
       } catch {
         msg.textContent = "Erro de conexão com o servidor.";
