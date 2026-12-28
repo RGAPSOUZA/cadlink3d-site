@@ -69,10 +69,11 @@
 
     /* Modal */
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-    .modal-card { max-width: 520px; width: 100%; position: relative; margin: 0; }
+    .modal-card { max-width: 540px; width: 100%; position: relative; margin: 0; }
     .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--slate); line-height: 1; }
     .modal-steps { background: var(--bg-light); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 0.92rem; line-height: 1.6; }
     .modal-steps ol { margin: 8px 0 0 18px; }
+    .preco-box { background: #F1F5F9; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.55; }
   </style>
 </head>
 <body>
@@ -124,13 +125,13 @@
           Baixar instalador (CADLink3D-Setup.exe)
         </a>
         <a id="btnTemplates"
-           href="https://3d.cadlink3d.com.br/downloads/templates.zip"
-           download="templates.zip"
+           href="https://3d.cadlink3d.com.br/downloads/template-A3-trial.zip"
+           download="template-A3-trial.zip"
            class="btn btn-outline">
-          Baixar templates grátis (A4–A0)
+          Baixar template de teste (A3)
         </a>
         <button type="button" class="btn btn-outline" onclick="abrirModalTemplates()">
-          Quero utilizar meus templates atuais
+          Templates completos / meus templates
         </button>
       </div>
     </div>
@@ -148,17 +149,17 @@
     </div>
   </div>
 
-  <!-- Modal: instruções para templates próprios -->
+  <!-- Modal: instruções para templates próprios e pacote oficial -->
   <div id="modalTemplates" class="modal-backdrop" onclick="if (event.target === this) fecharModalTemplates();">
     <div class="card modal-card">
       <button type="button" class="modal-close" onclick="fecharModalTemplates()" aria-label="Fechar">×</button>
-      <h2>Usar meus templates atuais</h2>
+      <h2>Templates CAD Link 3D</h2>
       <p class="muted" style="margin-top:8px; line-height:1.5;">
-        Preparamos os seus próprios modelos de desenho do SolidWorks para receber o QR Code e o link 3D na posição exata do seu carimbo.
+        Escolha entre adequar os seus próprios modelos do SolidWorks ou adquirir o pacote oficial pronto da CAD Link 3D.
       </p>
 
       <div class="modal-steps">
-        <strong>Como funciona:</strong>
+        <strong>Como funciona a adequação dos seus templates:</strong>
         <ol>
           <li>Compacte (<code>.zip</code>) os seus arquivos <strong><code>.drwdot</code></strong> (e <code>.slddrt</code>, se usar separado).</li>
           <li>Envie o arquivo zipado para <strong><a href="mailto:suporte@cadlink3d.com.br">suporte@cadlink3d.com.br</a></strong> com o nome da sua empresa no assunto.</li>
@@ -166,9 +167,11 @@
         </ol>
       </div>
 
-      <p style="font-size:0.92rem;">
-        <strong>Investimento único:</strong> R$ 50,00 por folha ou <strong>R$ 169,00</strong> no pacote completo (A4 ao A0).
-      </p>
+      <div class="preco-box">
+        <strong>Opções disponíveis (investimento único):</strong><br />
+        • <strong>Ajuste dos seus próprios templates (5 folhas A4–A0):</strong> R$ 199,90<br />
+        • <strong>Pacote oficial CAD Link 3D:</strong> R$ 99,90 (com sua logo, propriedades personalizadas, tabelas e templates de peça/montagem)
+      </div>
 
       <div class="actions">
         <a id="btnEmailTemplates"
@@ -208,7 +211,8 @@
     checks.forEach(chk => chk.addEventListener("change", atualizarDownloads));
     atualizarDownloads();
 
-    const raw = localStorage.getItem("cadlink3d_cliente");
+    // Lê tanto de localStorage quanto de sessionStorage para compatibilidade
+    const raw = localStorage.getItem("cadlink3d_cliente") || sessionStorage.getItem("cadlink3d_cliente");
     if (!raw) {
       window.location.href = "login.html";
     } else {
@@ -216,7 +220,7 @@
       document.getElementById("nomeEmpresa").textContent = c.nome_empresa;
       document.getElementById("emailCliente").textContent = `${c.email} • Pasta: /${c.slug_pasta}/`;
       document.getElementById("btnEmailTemplates").href =
-        `mailto:suporte@cadlink3d.com.br?subject=${encodeURIComponent("Personalização de Templates - " + c.nome_empresa)}`;
+        `mailto:suporte@cadlink3d.com.br?subject=${encodeURIComponent("Templates CAD Link 3D - " + c.nome_empresa)}`;
 
       const badge = document.getElementById("statusBadge");
       const extra = document.getElementById("statusExtra");
@@ -233,17 +237,15 @@
           navigator.clipboard.writeText(c.chave_licenca);
           document.getElementById("btnCopiar").textContent = "Copiado!";
         };
-      } else if (c.status === "trial") {
-        const restantes = Math.max(0, 3 - (c.usos_realizados || 0));
-        if (restantes > 0) {
-          badge.textContent = "Trial";
-          badge.className = "badge badge-trial";
-          extra.textContent = restantes === 1 ? "Resta 1 teste gratuito" : `Restam ${restantes} testes gratuitos`;
-          // No Trial, libera apenas a folha A3 de teste
-          btnTemp.href = "https://3d.cadlink3d.com.br/downloads/template-A3-trial.zip";
-          btnTemp.download = "template-A3-trial.zip";
-          btnTemp.textContent = "Baixar template de teste (A3)";
+      } else if (c.status === "trial" || c.status === "free") {
+        const limite = c.limite_mensal || 10;
+        const usados = c.usos_realizados || 0;
+        const restantes = Math.max(0, limite - usados);
 
+        if (restantes > 0) {
+          badge.textContent = "Plano Free";
+          badge.className = "badge badge-trial";
+          extra.textContent = `${usados} de ${limite} QR Codes usados neste mês`;
           document.getElementById("areaAtiva").style.display = "block";
           document.getElementById("chaveTexto").textContent = c.chave_licenca;
           document.getElementById("btnCopiar").onclick = () => {
@@ -251,14 +253,14 @@
             document.getElementById("btnCopiar").textContent = "Copiado!";
           };
         } else {
-          badge.textContent = "Trial finalizado";
+          badge.textContent = "Limite do mês atingido";
           badge.className = "badge badge-pendente";
-          extra.textContent = "0 testes restantes";
-          document.getElementById("tituloPendente").textContent = "Seus 3 testes gratuitos acabaram";
+          extra.textContent = `${limite} de ${limite} usados`;
+          document.getElementById("tituloPendente").textContent = `Você atingiu seus ${limite} QR Codes gratuitos deste mês`;
           document.getElementById("textoPendente").innerHTML =
-            "Você utilizou os <strong>3 testes gratuitos</strong>. Para continuar gerando QR Codes e links 3D no SolidWorks, realize o pagamento ou entre em contato pelo WhatsApp ou e-mail.";
+            `Seu limite mensal renova no próximo mês. Para continuar gerando QR Codes e links 3D agora mesmo, faça upgrade pelo WhatsApp ou e-mail.`;
           document.getElementById("areaPendente").style.display = "block";
-          const msg = encodeURIComponent(`Olá! Utilizei meus 3 testes gratuitos no CAD Link 3D para a empresa ${c.nome_empresa} (${c.email}) e gostaria de ativar minha licença.`);
+          const msg = encodeURIComponent(`Olá! Atingi o limite mensal do Plano Free no CAD Link 3D para a empresa ${c.nome_empresa} (${c.email}) e gostaria de fazer upgrade.`);
           document.getElementById("btnWhats").href = `https://wa.me/5519988035594?text=${msg}`;
         }
       } else {
@@ -273,6 +275,7 @@
 
     document.getElementById("btnSair").onclick = () => {
       localStorage.removeItem("cadlink3d_cliente");
+      sessionStorage.removeItem("cadlink3d_cliente");
       window.location.href = "login.html";
     };
   </script>
