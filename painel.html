@@ -245,7 +245,7 @@
         if (restantes > 0) {
           badge.textContent = "Plano Free";
           badge.className = "badge badge-trial";
-          extra.textContent = `${usados} de ${limite} QR Codes usados neste mês`;
+          extra.innerHTML = `${usados} de ${limite} QR Codes usados neste mês • <em>Em breve teremos novos planos</em>`;
           document.getElementById("areaAtiva").style.display = "block";
           document.getElementById("chaveTexto").textContent = c.chave_licenca;
           document.getElementById("btnCopiar").onclick = () => {
@@ -255,7 +255,7 @@
         } else {
           badge.textContent = "Limite do mês atingido";
           badge.className = "badge badge-pendente";
-          extra.textContent = `${limite} de ${limite} usados`;
+          extra.innerHTML = `${limite} de ${limite} usados • <em>Em breve teremos novos planos</em>`;
           document.getElementById("tituloPendente").textContent = `Você atingiu seus ${limite} QR Codes gratuitos deste mês`;
           document.getElementById("textoPendente").innerHTML =
             `Seu limite mensal renova no próximo mês. Para continuar gerando QR Codes e links 3D agora mesmo, faça upgrade pelo WhatsApp ou e-mail.`;
