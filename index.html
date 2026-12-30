@@ -363,7 +363,11 @@
         <a href="#demonstracao">Demonstração</a>
         <a href="#como-funciona">Como funciona</a>
       </nav>
-      <div class="nav-actions">
+     <div class="nav-actions">
+        <div class="lang-switch" style="display:flex; border:1px solid #E2E8F0; border-radius:8px; overflow:hidden; margin-right:4px;">
+          <button type="button" class="lang-btn" data-lang="pt" onclick="setCadLinkLang('pt')" style="padding:6px 10px; font-size:0.78rem; font-weight:700; border:none; cursor:pointer; background:#0F172A; color:#FFF;">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setCadLinkLang('en')" style="padding:6px 10px; font-size:0.78rem; font-weight:700; border:none; cursor:pointer; background:transparent; color:#64748B;">EN</button>
+        </div>
         <a href="login.html" class="btn btn-outline">Entrar</a>
         <a href="cadastro.html" class="btn btn-primary">Criar conta</a>
       </div>
@@ -472,6 +476,6 @@
       © 2026 CAD Link 3D — <a href="mailto:contato@cadlink3d.com.br">contato@cadlink3d.com.br</a>
     </div>
   </footer>
-
+<script src="i18n.js"></script>
 </body>
 </html>
