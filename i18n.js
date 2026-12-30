@@ -1,7 +1,7 @@
 (function () {
   const LANG_KEY = "cadlink3d_lang";
 
-  // Dicionário PT -> EN (funciona em index.html, cadastro.html, login.html e painel.html)
+  // Dicionário PT -> EN (funciona em todas as páginas do site)
   const DICT_EN = {
     // --- Navbar / Geral ---
     "Demonstração": "Demo",
@@ -12,6 +12,8 @@
     "Copiar": "Copy",
     "Copiado!": "Copied!",
     "Fechar": "Close",
+    "← Voltar ao site": "← Back to home",
+    "← Voltar para o login": "← Back to login",
 
     // --- index.html ---
     "Suplemento para SolidWorks": "SolidWorks Add-in",
@@ -19,7 +21,6 @@
       "Turn your technical drawings into interactive 3D projects with a QR Code",
     "Gere o modelo 3D na nuvem, insira o QR Code na folha e compartilhe o link direto no PDF. Sem instalar programas para visualizar.":
       "Upload the 3D model to the cloud, insert the QR Code on the drawing sheet, and share the clickable link inside the PDF. No viewer software required.",
-    "Testar grátis (3 desenhos)": "Try free (3 drawings)",
     "Criar conta grátis (Plano Free)": "Create free account (Free Plan)",
     "Ver como funciona": "See how it works",
     "Veja na prática": "See it in action",
@@ -51,25 +52,50 @@
       "With your drawing open, click the add-in button and the 3D QR Code is automatically placed on the sheet.",
     "Teste o CAD Link 3D nos seus próprios desenhos":
       "Try CAD Link 3D on your own drawings",
-    "Crie sua conta grátis e faça um teste com 3 desenhos — sem cartão de crédito e com templates A4 a A0 já inclusos no painel.":
-      "Create your free account and try it on 3 drawings — no credit card required, with ready-to-use templates in your dashboard.",
-    "Crie sua conta grátis e faça um teste com 3 desenhos — sem cartão de crédito e com template A3 pronto para testar.":
-      "Create your free account and try it on 3 drawings — no credit card required, with a ready-to-use A3 template.",
+    "Crie sua conta grátis no": "Create your free account on the",
+    "Plano Free": "Free Plan",
+    "(10 QR Codes por mês) — sem cartão de crédito e com template A3 pronto para testar.":
+      "(10 QR Codes per month) — no credit card required, with a ready-to-use A3 template.",
     "Criar conta grátis": "Create free account",
-    "Instalação rápida via suplemento nativo para SolidWorks.":
-      "Fast installation via native SolidWorks add-in.",
+    "Em breve teremos novos planos. Instalação rápida via suplemento nativo para SolidWorks.":
+      "New plans coming soon. Fast installation via native SolidWorks add-in.",
 
-    // --- cadastro.html / login.html ---
-    "Criar conta no CAD Link 3D": "Create your CAD Link 3D account",
-    "Acessar sua conta": "Log in to your account",
-    "Nome da empresa": "Company name",
+    // --- cadastro.html ---
+    "Plano Free: gere até 10 QR Codes por mês sem compromisso.":
+      "Free Plan: generate up to 10 QR Codes per month with no commitment.",
+    "Nome da empresa ou seu nome": "Company name or your name",
     "E-mail": "Email",
     "Senha": "Password",
-    "Confirmar senha": "Confirm password",
-    "Esqueci minha senha": "Forgot my password",
+    "Confirme os requisitos antes de continuar": "Confirm the requirements before continuing",
+    "Meu computador possui": "My computer has an active",
+    "conexão com a internet": "internet connection",
+    "Utilizo": "I use",
+    "SolidWorks 2026 ou superior": "SolidWorks 2026 or newer",
+    "Estou ciente de que preciso": "I understand I need to",
+    "atualizar os templates": "update my drawing templates",
+    "para definir a posição do QR Code.": "to set the QR Code position.",
     "Já tem conta?": "Already have an account?",
+    "Criando conta...": "Creating account...",
+
+    // --- login.html ---
+    "Entrar no painel": "Log in to your dashboard",
+    "Acesse sua conta para consultar o status da licença e downloads.":
+      "Access your account to check your license status and downloads.",
+    "Esqueci minha senha": "Forgot my password",
     "Ainda não tem conta?": "Don't have an account yet?",
-    "Entrar na conta": "Log in",
+    "Entrando...": "Logging in...",
+
+    // --- esqueci-senha.html ---
+    "Recuperar senha": "Reset password",
+    "Informe seu e-mail cadastrado para receber um código de 6 dígitos.":
+      "Enter your registered email to receive a 6-digit code.",
+    "Enviar código": "Send code",
+    "Enviando...": "Sending...",
+    "Código de 6 dígitos": "6-digit code",
+    "Nova senha (mín. 6 caracteres)": "New password (min. 6 characters)",
+    "Salvar nova senha": "Save new password",
+    "Salvando...": "Saving...",
+    "Verifique sua caixa de entrada (ou spam).": "Check your inbox (or spam folder).",
 
     // --- painel.html ---
     "Carregando...": "Loading...",
@@ -78,30 +104,33 @@
       "Use this key when installing the CAD Link 3D add-in for SolidWorks.",
     "Confirme os requisitos para liberar o download":
       "Confirm the requirements to unlock downloads",
-    "Meu computador possui conexão com a internet.":
-      "My computer has an active internet connection.",
-    "Utilizo SolidWorks 2026 ou superior.":
-      "I use SolidWorks 2026 or newer.",
-    "Estou ciente de que preciso atualizar os templates para definir a posição do QR Code.":
-      "I understand I need to update my drawing templates to set the QR Code position.",
     "Baixar instalador (CADLink3D-Setup.exe)":
       "Download installer (CADLink3D-Setup.exe)",
-    "Baixar templates grátis (A4–A0)":
-      "Download free templates (A4–A0)",
     "Baixar template de teste (A3)":
       "Download trial template (A3)",
-    "Quero utilizar meus templates atuais":
-      "I want to use my own templates",
+    "Templates completos / meus templates":
+      "Full templates / my templates",
     "Ativação pendente": "Activation pending",
     "Falar no WhatsApp para ativar": "Contact on WhatsApp to activate",
     "Enviar e-mail": "Send email",
+    "Templates CAD Link 3D": "CAD Link 3D Templates",
+    "Escolha entre adequar os seus próprios modelos do SolidWorks ou adquirir o pacote oficial pronto da CAD Link 3D.":
+      "Choose between adapting your own SolidWorks templates or purchasing the official ready-to-use CAD Link 3D pack.",
+    "Como funciona a adequação dos seus templates:":
+      "How custom template adaptation works:",
+    "Enviar e-mail agora": "Send email now",
     "Licença Ativa": "Active License",
-    "Aguardando pagamento": "Awaiting payment",
-    "Usar meus templates atuais": "Use my current templates",
-    "Enviar e-mail agora": "Send email now"
+    "Limite do mês atingido": "Monthly limit reached",
+    "Aguardando pagamento": "Awaiting payment"
   };
 
-  // Guarda o texto original em PT de cada nó de texto
+  // Placeholders traduzidos
+  const PLACEHOLDER_EN = {
+    "Ex: Metalúrgica ABC": "e.g. Acme Engineering",
+    "seuemail@empresa.com.br": "you@company.com",
+    "Mínimo 6 caracteres": "Minimum 6 characters"
+  };
+
   const textNodes = [];
   function indexTextNodes() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
@@ -117,6 +146,16 @@
     }
   }
 
+  function applyPlaceholders(lang) {
+    document.querySelectorAll("input[placeholder]").forEach((input) => {
+      if (!input.dataset.ptPlaceholder) {
+        input.dataset.ptPlaceholder = input.getAttribute("placeholder");
+      }
+      const pt = input.dataset.ptPlaceholder;
+      input.setAttribute("placeholder", lang === "en" && PLACEHOLDER_EN[pt] ? PLACEHOLDER_EN[pt] : pt);
+    });
+  }
+
   function applyLang(lang) {
     document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
     textNodes.forEach(({ node, pt, raw }) => {
@@ -124,6 +163,8 @@
       const trailing = raw.match(/\s*$/)[0];
       node.nodeValue = leading + (lang === "en" ? DICT_EN[pt] : pt) + trailing;
     });
+
+    applyPlaceholders(lang);
 
     // Atualiza visual dos botões PT | EN
     document.querySelectorAll(".lang-btn").forEach((btn) => {
