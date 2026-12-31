@@ -14,6 +14,8 @@
     "Fechar": "Close",
     "← Voltar ao site": "← Back to home",
     "← Voltar para o login": "← Back to login",
+    "Cadastre-se grátis": "Sign up for free",
+    "Suporte via WhatsApp": "WhatsApp Support",
 
     // --- index.html ---
     "Suplemento para SolidWorks": "SolidWorks Add-in",
@@ -21,7 +23,6 @@
       "Turn your technical drawings into interactive 3D projects with a QR Code",
     "Gere o modelo 3D na nuvem, insira o QR Code na folha e compartilhe o link direto no PDF. Sem instalar programas para visualizar.":
       "Upload the 3D model to the cloud, insert the QR Code on the drawing sheet, and share the clickable link inside the PDF. No viewer software required.",
-    "Criar conta grátis (Plano Free)": "Create free account (Free Plan)",
     "Ver como funciona": "See how it works",
     "Veja na prática": "See it in action",
     "Abra qualquer um dos desenhos abaixo, clique no link do rodapé ou escaneie o QR Code com o celular para explorar o modelo 3D.":
@@ -52,17 +53,15 @@
       "With your drawing open, click the add-in button and the 3D QR Code is automatically placed on the sheet.",
     "Teste o CAD Link 3D nos seus próprios desenhos":
       "Try CAD Link 3D on your own drawings",
-    "Crie sua conta grátis no": "Create your free account on the",
-    "Plano Free": "Free Plan",
-    "(10 QR Codes por mês) — sem cartão de crédito e com template A3 pronto para testar.":
-      "(10 QR Codes per month) — no credit card required, with a ready-to-use A3 template.",
+    "Crie sua conta grátis e comece a gerar QR Codes 3D nos seus próprios desenhos — sem cartão de crédito e com templates A4 ao A0 já inclusos no painel.":
+      "Create your free account and start generating 3D QR Codes on your own drawings — no credit card required, with A4–A0 templates included in your dashboard.",
+    "Instalação rápida via suplemento nativo para SolidWorks.":
+      "Fast installation via native SolidWorks add-in.",
     "Criar conta grátis": "Create free account",
-    "Em breve teremos novos planos. Instalação rápida via suplemento nativo para SolidWorks.":
-      "New plans coming soon. Fast installation via native SolidWorks add-in.",
 
     // --- cadastro.html ---
-    "Plano Free: gere até 10 QR Codes por mês sem compromisso.":
-      "Free Plan: generate up to 10 QR Codes per month with no commitment.",
+    "Crie sua conta grátis e comece a usar o CAD Link 3D nos seus desenhos.":
+      "Create your free account and start using CAD Link 3D on your drawings.",
     "Nome da empresa ou seu nome": "Company name or your name",
     "E-mail": "Email",
     "Senha": "Password",
@@ -106,8 +105,8 @@
       "Confirm the requirements to unlock downloads",
     "Baixar instalador (CADLink3D-Setup.exe)":
       "Download installer (CADLink3D-Setup.exe)",
-    "Baixar template de teste (A3)":
-      "Download trial template (A3)",
+    "Baixar templates grátis (A4–A0)":
+      "Download free templates (A4–A0)",
     "Templates completos / meus templates":
       "Full templates / my templates",
     "Ativação pendente": "Activation pending",
@@ -120,7 +119,7 @@
       "How custom template adaptation works:",
     "Enviar e-mail agora": "Send email now",
     "Licença Ativa": "Active License",
-    "Limite do mês atingido": "Monthly limit reached",
+    "Acesso Free": "Free Access",
     "Aguardando pagamento": "Awaiting payment"
   };
 
